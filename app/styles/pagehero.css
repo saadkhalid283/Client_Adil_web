@@ -12,3 +12,15 @@
 @media (min-width: 880px) {
   .page-hero { padding: calc(var(--sp-16) + 100px) 40px var(--sp-12); }
 }
+
+/* Banner photograph (services index): under the intro on phones, beside it on desktop */
+.page-hero__photo { margin: 4px 0 16px; border: 2px solid var(--line); box-shadow: var(--shadow-xs); overflow: hidden; }
+.page-hero__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 28%; }
+@media (min-width: 880px) {
+  .page-hero--photo .page-hero__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 48px; align-content: center; }
+  .page-hero--photo .page-hero__inner > * { grid-column: 1; }
+  .page-hero--photo .page-hero__photo { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+  .page-hero--photo .page-hero__photo img { aspect-ratio: 4 / 3; }
+}
+.page-hero--photo .page-hero__eyebrow { justify-self: start; }
+.crumbs li { display: flex; align-items: center; }

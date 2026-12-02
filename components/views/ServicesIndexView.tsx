@@ -42,6 +42,7 @@ export function ServicesIndexView() {
         titleEn="Home Appliance & AC Repair in Jeddah"
         subAr="اختر الخدمة لمعرفة المشاكل التي نفحصها وكيف نعمل."
         subEn="Pick a service to see the problems we look at and how we work."
+        photo={{ src: "/images/hero/technician.webp", width: 1025, height: 941, altAr: "فني صيانة يحمل مفتاحاً ومفكاً داخل منزل", altEn: "Repair technician holding a wrench and screwdriver in a home" }}
         crumbs={[
           { ar: "الرئيسية", en: "Home", href: "/" },
           { ar: "خدماتنا", en: "Services" },

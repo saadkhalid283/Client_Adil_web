@@ -18,12 +18,12 @@ export function HomeView() {
   return (
     <>
       <Hero L={L} />
+      <ReviewsSection {...siteProps} />
       <ApplianceDuo />
       <ServicesSection {...siteProps} />
       <BrandsSection L={L} />
       <WhySection {...siteProps} photos />
       <HowItWorksSection L={L} />
-      <ReviewsSection {...siteProps} />
       <FaqSection {...siteProps} limit={5} />
       <CtaSection L={L} />
     </>

@@ -1,32 +1,9 @@
-/* Hero product art. Mobile first: a compact still life under the intro line, a larger one beside the copy on desktop.
-   Logical properties keep it on the far side of the text in both RTL and LTR. */
-
-.hero-art { position: relative; width: 100%; pointer-events: none; user-select: none; }
-.hero-art__img { position: absolute; display: block; height: auto; max-width: none; }
+/* Appliance art: service-page banners and the home appliance block. Logical properties keep both RTL and LTR right. */
 
 @keyframes art-in {
   from { opacity: 0; transform: translateY(14px) scale(0.985); }
   to { opacity: 1; transform: none; }
 }
-.hero-art__img { animation: art-in 700ms var(--ease-out) both; }
-.hero-art__washer { animation-delay: 140ms; }
-.hero-art__fridge { animation-delay: 260ms; }
-
-/* Mobile hero: the washing machine alone, centred, sized by height so it never gets tall */
-.hero-art--m { max-width: 380px; height: 132px; margin: 6px auto 14px; }
-.hero-art--m .hero-art__washer { height: 100%; width: auto; top: 0; inset-inline: 0; margin-inline: auto; z-index: 1; }
-
-/* Desktop still life lives in the second hero column: washer biggest, in front */
-.hero-art--d { aspect-ratio: 1 / 0.95; max-width: 540px; }
-.hero-art--d .hero-art__ac { width: 82%; top: 0; inset-inline-end: -2%; z-index: 1; }
-.hero-art--d .hero-art__washer { width: 58%; bottom: 0; inset-inline-start: -2%; z-index: 3; }
-.hero-art--d .hero-art__fridge { width: 46%; bottom: 0; inset-inline-end: -2%; z-index: 2; }
-
-.hero-illus--art { padding: 0; }
-.hero-illus--art .hero-float-rating { top: 2%; inset-inline-end: 0; z-index: 5; }
-.hero-illus--art .hero-float-fast { bottom: 4%; inset-inline-start: 0; z-index: 5; }
-
-@media (min-width: 880px) { .hero-art--m, .duo { display: none; } }
 
 /* Service page banners: one appliance, floated to the far side on desktop */
 .page-art { width: min(82%, 340px); margin: 4px 0 8px; margin-inline-start: auto; pointer-events: none; user-select: none; }
@@ -42,10 +19,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-art__img, .page-art img { animation: none; opacity: 1; transform: none; }
+  .page-art img { animation: none; opacity: 1; transform: none; }
 }
 
-/* Phone-only zigzag under the hero: image on one side, text on the other, alternating */
+/* Appliance block under the reviews: on phones image on one side, text on the other, alternating */
 .duo { padding: 8px 16px 28px; }
 .duo__inner { max-width: 520px; margin: 0 auto; }
 .duo__kicker { margin: 0 0 22px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; color: var(--orange); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
@@ -68,3 +45,17 @@
 .duo__desc { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); font-weight: 500; }
 .duo__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13.5px; font-weight: 800; color: var(--teal); min-height: 32px; }
 .duo__row:active { transform: translateY(1px); }
+
+/* Desktop: the same three cards side by side, picture above the text */
+@media (min-width: 880px) {
+  .duo { padding: 56px 20px; }
+  .duo__inner { max-width: 1140px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .duo__kicker { grid-column: 1 / -1; margin: 0; }
+  .duo__row, .duo__row--flip, .duo__row--wide, .duo__row--wide.duo__row--flip { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; margin: 0; padding: 18px; }
+  .duo__row .duo__img { order: 0; width: auto; max-width: 100%; height: 170px; object-fit: contain; margin: 0 auto; }
+  .duo__text { order: 1; align-self: stretch; }
+}
+
+/* Tighter hero floor so the reviews start sooner (after fx.css, which reserves room for the skyline) */
+.hero-section .hero-inner { padding-bottom: 76px; }
+@media (min-width: 880px) { .hero-section .hero-inner { padding-bottom: 112px; } }

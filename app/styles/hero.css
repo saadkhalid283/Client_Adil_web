@@ -2,7 +2,7 @@
 
 .hero-section { padding-top: calc(var(--header-h) + 8px); }
 .hero-inner { padding: 6px 16px 40px; }
-.hero-grid { gap: 28px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 
 /* Staged entrance: CSS only, content stays visible if JS is slow */
 @keyframes hero-in {
@@ -14,10 +14,7 @@
   50% { opacity: 0.35; }
 }
 .hero-copy > * { animation: hero-in var(--dur-large) var(--ease-out) both; }
-.hero-copy > :nth-child(2) { animation-delay: 40ms; }
-.hero-copy > :nth-child(3) { animation-delay: 80ms; }
-.hero-copy > :nth-child(4) { animation-delay: 120ms; }
-.hero-copy > :nth-child(n+5) { animation-delay: 160ms; }
+.hero-body > * { animation-delay: 100ms; }
 
 /* Live status eyebrow */
 .hero-eyebrow-row { gap: 6px; margin-bottom: 12px; }
@@ -37,12 +34,9 @@
 .hero-eyebrow-wrap[data-state="closed"] .hero-eyebrow-dot { background: var(--muted); }
 
 .hero-h1 { font-size: clamp(27px, 7.8vw, 36px); margin-bottom: 10px; }
-.hero-sub { font-size: 14.5px; line-height: 1.65; margin-bottom: 14px; }
-/* The three things people came for stand out in the intro line */
-.hero-sub__kw { font-weight: 800; color: var(--ink); background: linear-gradient(transparent 60%, rgba(214, 64, 28, 0.24) 60%); padding-inline: 1px; }
 
 /* One-handed CTAs */
-.hero-actions { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 8px; }
+.hero-actions { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 10px; }
 .hero-call, .hero-wa {
   display: flex; align-items: center; justify-content: center; gap: 12px;
   text-decoration: none; font-weight: 800;
@@ -70,20 +64,23 @@
   min-height: 48px; padding: 10px 20px; font-size: 14px;
   background: var(--surface); color: var(--green); border: 2px solid var(--green);
 }
-.hero-micro { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.6; }
 
 /* Proof under CTAs */
-.hero-proof { margin-bottom: 16px; }
-.hero-proof__line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+.hero-proof { margin: 0; }
+.hero-proof__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-top: 4px; }
 .hero-proof__line strong { font-family: var(--display); font-size: 16.5px; color: var(--ink); }
 .hero-proof__stars { color: #f5a524; letter-spacing: 1px; }
-.hero-quote {
-  margin: 0; padding: 14px 16px;
-  background: var(--surface); box-shadow: var(--shadow-xs);
-  border-inline-start: 4px solid var(--teal);
-}
-.hero-quote blockquote { margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-2); font-weight: 500; }
-.hero-quote figcaption { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+
+/* The photo: always shown whole in its own 2:1 shape, so it stays well under half the screen */
+.hero-photo { margin: 0 0 12px; border: 2px solid var(--line); box-shadow: var(--shadow-xs); background: #e3e9f0; overflow: hidden; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+
+/* Checklist: first line full width, the rest in two columns */
+.hero-points { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; }
+.hero-points li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink-2); }
+.hero-points li:first-child { grid-column: 1 / -1; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.hero-points__icon { flex: 0 0 26px; height: 26px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); border: 1.5px solid var(--teal-border); }
+@media (max-width: 359px) { .hero-points li { font-size: 12px; } }
 
 /* Decorative layers follow the theme */
 .hero-grid-lines {
@@ -92,20 +89,6 @@
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   opacity: 0.35;
 }
-.hero-illus-card { background: linear-gradient(160deg, var(--surface) 0%, var(--tint-2) 100%); }
-.hero-illus-card::before { content: none; }
-/* Looping float is replaced by a calm static position (ambient motion is for status dots only) */
-.hero-float-rating, .hero-float-fast { animation: none; }
-.hero-float-fast { background: var(--slate); }
-.hero-svg-bg { fill: var(--teal-soft); }
-.hero-svg-body { fill: var(--surface); stroke: var(--teal); }
-.hero-svg-brand { fill: var(--teal); }
-.hero-svg-coral { fill: var(--orange); }
-.hero-svg-louvre { stroke: var(--teal-border); }
-.hero-svg-air { stroke: var(--teal-2); }
-
-/* Stat strip entrance is the shared reveal (data-stagger); text is final from first paint */
-.hero-stats { margin-top: 4px; }
 
 @media (min-width: 560px) {
   .hero-actions { flex-direction: row; align-items: stretch; }
@@ -115,14 +98,20 @@
 
 @media (min-width: 880px) {
   .hero-section { padding-top: 112px; }
-  .hero-inner { padding: 56px 20px 64px; }
-  .hero-grid { gap: 44px; }
-  .hero-h1 { font-size: clamp(30px, 5.6vw, 53px); margin-bottom: 22px; }
-  .hero-sub { margin-bottom: 26px; }
+  .hero-inner { padding: 40px 20px 110px; }
+  /* copy on the reading side, photo beside it and centred against both text blocks */
+  .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important; grid-template-areas: "head photo" "body photo"; grid-template-rows: auto auto; column-gap: 40px; row-gap: 0; align-content: center; }
+  .hero-head { grid-area: head; align-self: end; }
+  .hero-body { grid-area: body; align-self: start; }
+  .hero-photo { grid-area: photo; align-self: center; margin: 0; }
+  .hero-h1 { font-size: clamp(30px, 4.2vw, 48px); margin-bottom: 20px; }
+  .hero-points { margin-bottom: 24px; gap: 12px 14px; }
+  .hero-points li { font-size: 14px; }
+  .hero-points li:first-child { font-size: 16px; }
   .hero-actions { flex-wrap: wrap; }
-  .hero-call { flex: 0 1 auto; min-width: 260px; }
-  .hero-wa { flex: 0 1 auto; }
-  .hero-proof { max-width: 540px; }
+  .hero-call { flex: 1 1 220px; }
+  .hero-wa { flex: 1 1 180px; }
+  .hero-proof__line { justify-content: flex-start; margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

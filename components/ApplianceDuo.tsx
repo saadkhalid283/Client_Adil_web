@@ -10,12 +10,13 @@ import type { ArtKind } from "@/components/HeroArt";
 const ROWS: { slug: ServiceSlug; art: ArtKind }[] = [
   { slug: "split-ac-repair", art: "ac" },
   { slug: "refrigerator-repair", art: "fridge" },
+  { slug: "washing-machine-repair", art: "washer" },
 ];
 
-/** Phone-only zigzag under the hero: AC on one side, fridge on the other, each opens its service page. */
+/** The three main appliances, each opening its service page: a zigzag on phones, three columns on desktop. */
 export function ApplianceDuo() {
   const { isAr } = useSite();
-  const kicker = isAr ? "ولا نتوقف عند المكيفات" : "We fix more than ACs";
+  const kicker = isAr ? "الأكثر طلباً" : "Most requested repairs";
   const view = isAr ? "عرض الخدمة" : "View service";
   const arrow = isAr ? "←" : "→";
 

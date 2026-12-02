@@ -6,6 +6,9 @@ export interface HeroContent {
   microcopy: string;
   ratingLine: string;
   reviewLabel: string;
+  photoAlt: string;
+  /** Hero checklist: the first line spans the full width. */
+  points: string[];
   dockWa: string;
   dockCall: string;
 }
@@ -19,6 +22,8 @@ export const heroContent: { ar: HeroContent; en: HeroContent } = {
     microcopy: "اضغط للاتصال، ونحن نعتني براحتك.",
     ratingLine: "تقييماً على جوجل",
     reviewLabel: "رأي عميل",
+    photoAlt: "فني عادل للتبريد بجانب مكيفات وثلاجة وغسالة",
+    points: ["إصلاح مكيفات وثلاجات وغسالات في جدة", "سعر متفق عليه قبل البدء", "قطع غيار أصلية", "ضمان على كل إصلاح", "خدمة في نفس اليوم"],
     dockWa: "واتساب",
     dockCall: "اتصل الآن",
   },
@@ -30,6 +35,8 @@ export const heroContent: { ar: HeroContent; en: HeroContent } = {
     microcopy: "Tap to call and we will take care of your comfort.",
     ratingLine: "Google ratings",
     reviewLabel: "Customer review",
+    photoAlt: "Adel Cooling technician beside air conditioners, a fridge and a washing machine",
+    points: ["AC, fridge and washer repair in Jeddah", "Price agreed first", "Genuine spare parts", "Guaranteed repairs", "Same-day service"],
     dockWa: "WhatsApp",
     dockCall: "Call now",
   },
