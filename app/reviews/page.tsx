@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://adelcooling.com";
 export const metadata: Metadata = {
   title: "Customer reviews",
   description:
-    "اقرأ آراء عملاء عادل للتبريد والتكييف في جدة. تقييم 4.8 من 18 تقييماً على جوجل، من عملاء أصلحنا لهم المكيفات والثلاجات والغسالات.",
+    "اقرأ آراء عملاء عادل للتبريد والتكييف في جدة. تقييم 4.8 من 18 تقييماً من العملاء، من عملاء أصلحنا لهم المكيفات والثلاجات والغسالات.",
   alternates: { canonical: "/reviews" },
   openGraph: { url: "/reviews" },
 };

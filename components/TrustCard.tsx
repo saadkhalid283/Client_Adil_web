@@ -1,7 +1,6 @@
 "use client";
 
 import { RATING } from "@/lib/constants";
-import { GoogleLogo } from "@/components/GoogleLogo";
 import { RatingStars } from "@/components/RatingStars";
 import type { Translations } from "@/lib/types";
 import { trustCopy } from "@/lib/content/trust";
@@ -33,7 +32,6 @@ export function TrustCard({ isAr }: TrustProps) {
         <div className="trust-row">
           <dt>{c.rating}</dt>
           <dd>
-            <GoogleLogo size={18} />
             <RatingStars value={Number(RATING)} size={15} label={c.ratingNote} />
             <bdi className="trust-rating">{c.ratingValue}</bdi>
           </dd>

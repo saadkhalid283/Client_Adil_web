@@ -1,11 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { SiteProps } from "@/lib/site-props";
 import { reviewsData } from "@/lib/data";
 import { RATING } from "@/lib/constants";
-import { GoogleLogo } from "@/components/GoogleLogo";
 import { RatingStars } from "@/components/RatingStars";
 
 const AVATAR_GRADIENTS = [
@@ -79,15 +78,14 @@ export function ReviewsSection({ L, isAr }: SiteProps) {
 
         {/* Rating banner: one rating, shown once */}
         <div className="rating-banner" data-reveal>
-          <GoogleLogo size={36} />
           <div className="rating-banner__score" dir="ltr">{RATING}</div>
           <div className="rating-banner__meta">
             <RatingStars
               value={Number(RATING)}
               size={22}
-              label={isAr ? `التقييم ${RATING} من 5 على جوجل` : `Rated ${RATING} out of 5 on Google`}
+              label={isAr ? `تقييم العملاء ${RATING} من 5` : `Customer rating ${RATING} out of 5`}
             />
-            <div className="rating-banner__text">{isAr ? "18 تقييماً على جوجل" : "18 Google ratings"}</div>
+            <div className="rating-banner__text">{isAr ? "18 تقييماً من العملاء" : "18 customer ratings"}</div>
           </div>
         </div>
 
@@ -118,12 +116,6 @@ export function ReviewsSection({ L, isAr }: SiteProps) {
                     </div>
                     <div>
                       <div className="rev-name">{rev.name}</div>
-                      {rev.guide && (
-                        <div className="rev-guide">
-                          <Star size={11} fill="var(--teal)" color="var(--teal)" />
-                          {L.localGuide}
-                        </div>
-                      )}
                     </div>
                   </div>
                 </li>

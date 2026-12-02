@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { RingingPhone } from "@/components/motion/RingingPhone";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { GoogleLogo } from "@/components/GoogleLogo";
 import { RatingStars } from "@/components/RatingStars";
 import { SendLocationButton } from "@/components/SendLocationButton";
 import { PageArt } from "@/components/HeroArt";
@@ -290,10 +289,9 @@ export function AcCleaningView() {
 
           <ul className="acx-strip" aria-label={isAr ? "لماذا نحن" : "Why us"}>
             <li className="acx-strip__rating">
-              <GoogleLogo size={22} />
               <strong dir="ltr">{RATING}</strong>
               <RatingStars value={Number(RATING)} size={16} />
-              <span>{isAr ? "من 18 تقييمًا على Google" : "from 18 ratings on Google"}</span>
+              <span>{isAr ? "من 18 تقييمًا للعملاء" : "from 18 customer ratings"}</span>
             </li>
             <li>{isAr ? "طوارئ 24/7، كل أيام الأسبوع" : "24/7 emergency, every day"}</li>
             <li>{isAr ? "السعر قبل العمل" : "Price before work"}</li>
@@ -383,9 +381,8 @@ export function AcCleaningView() {
       <section className="acx-trust">
         <div className="acx-in acx-trust__grid">
           <div className="acx-trust__rate" data-reveal>
-            <p className="acx-trust__label">{isAr ? "تقييمنا الحقيقي على Google" : "Our real rating on Google"}</p>
+            <p className="acx-trust__label">{isAr ? "تقييم عملائنا" : "Our customer rating"}</p>
             <div className="acx-trust__score">
-              <GoogleLogo size={34} />
               <span className="acx-trust__num" dir="ltr">{RATING}</span>
             </div>
             <RatingStars value={Number(RATING)} size={24} />

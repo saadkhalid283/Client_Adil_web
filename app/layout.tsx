@@ -150,12 +150,6 @@ const jsonLd = {
         areaServed: "SA",
         availableLanguage: ["ar", "en"],
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        bestRating: "5",
-        ratingCount: "18",
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "خدمات الإصلاح والصيانة",

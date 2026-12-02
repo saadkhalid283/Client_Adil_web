@@ -76,7 +76,7 @@ export const trustCopy: Bilingual<TrustCopy> = {
     area: "منطقة الخدمة",
     areaValue: "جميع أنحاء جدة",
     rating: "التقييم",
-    ratingValue: "4.8 من 18 تقييماً على جوجل",
+    ratingValue: "4.8 من 18 تقييماً",
     ratingNote: "تقييم العملاء",
   },
   en: {
@@ -88,7 +88,7 @@ export const trustCopy: Bilingual<TrustCopy> = {
     area: "Area",
     areaValue: "All of Jeddah",
     rating: "Rating",
-    ratingValue: "4.8 from 18 Google ratings",
+    ratingValue: "4.8 from 18 ratings",
     ratingNote: "Customer rating",
   },
 };

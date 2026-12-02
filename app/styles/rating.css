@@ -1,4 +1,4 @@
-/* ════ Single rating display: Google logo + number + stars filled to the exact value ════ */
+/* ════ Single rating display: number + stars filled to the exact value ════ */
 .rs { position: relative; display: inline-block; line-height: 0; vertical-align: middle; --rs-empty: rgba(140, 140, 165, 0.4); }
 .rs__row { display: flex; gap: 2px; }
 .rs__row svg { width: var(--rs-size); height: var(--rs-size); flex: none; display: block; }

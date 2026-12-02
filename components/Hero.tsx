@@ -4,7 +4,6 @@ import { BadgeCheck, Clock, HandHeart, ReceiptText, Settings, ShieldCheck, Wrenc
 import { RingingPhone } from "@/components/motion/RingingPhone";
 import type { Translations } from "@/lib/types";
 import { wa, PHONE_PRIMARY, RATING } from "@/lib/constants";
-import { GoogleLogo } from "@/components/GoogleLogo";
 import { RatingStars } from "@/components/RatingStars";
 import { heroContent } from "@/lib/content/hero";
 import { useOpenNow } from "@/lib/use-open-now";
@@ -91,7 +90,6 @@ export function Hero({ L }: { L: Translations }) {
 
             <div className="hero-proof">
               <div className="hero-proof__line">
-                <GoogleLogo size={20} />
                 <strong dir="ltr">{RATING}</strong>
                 <span className="hero-proof__stars" data-reveal>
                   <RatingStars value={Number(RATING)} size={16} pop />

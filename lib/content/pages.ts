@@ -37,8 +37,8 @@ export const pageCopy = {
     eyebrowEn: "Reviews",
     titleAr: "ماذا يقول عملاؤنا",
     titleEn: "What our customers say",
-    subAr: "4.8 من 18 تقييماً على جوجل",
-    subEn: "4.8 from 18 Google ratings",
+    subAr: "4.8 من 18 تقييماً من العملاء",
+    subEn: "4.8 from 18 customer ratings",
   },
   faq: {
     eyebrowAr: "أسئلة شائعة",
