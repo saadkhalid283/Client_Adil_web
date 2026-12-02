@@ -7,7 +7,7 @@ export interface HeroContent {
   ratingLine: string;
   reviewLabel: string;
   photoAlt: string;
-  /** Hero checklist: the first line spans the full width. */
+  /** Hero checklist: the first and last lines span the full width. */
   points: string[];
   dockWa: string;
   dockCall: string;
@@ -23,7 +23,7 @@ export const heroContent: { ar: HeroContent; en: HeroContent } = {
     ratingLine: "تقييماً على جوجل",
     reviewLabel: "رأي عميل",
     photoAlt: "فني عادل للتبريد بجانب مكيفات وثلاجة وغسالة",
-    points: ["إصلاح مكيفات وثلاجات وغسالات في جدة", "سعر متفق عليه قبل البدء", "قطع غيار أصلية", "ضمان على كل إصلاح", "خدمة في نفس اليوم"],
+    points: ["إصلاح مكيفات وثلاجات وغسالات في جدة", "سعر متفق عليه قبل البدء", "قطع غيار أصلية", "ضمان على كل إصلاح", "خدمة في نفس اليوم", "فنيون محترمون يحافظون على بيتك"],
     dockWa: "واتساب",
     dockCall: "اتصل الآن",
   },
@@ -36,7 +36,7 @@ export const heroContent: { ar: HeroContent; en: HeroContent } = {
     ratingLine: "Google ratings",
     reviewLabel: "Customer review",
     photoAlt: "Adel Cooling technician beside air conditioners, a fridge and a washing machine",
-    points: ["AC, fridge and washer repair in Jeddah", "Price agreed first", "Genuine spare parts", "Guaranteed repairs", "Same-day service"],
+    points: ["AC, fridge and washer repair in Jeddah", "Price agreed first", "Genuine spare parts", "Guaranteed repairs", "Same day service", "Respectful technicians who care for your home"],
     dockWa: "WhatsApp",
     dockCall: "Call now",
   },

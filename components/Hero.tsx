@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Clock, ReceiptText, Settings, ShieldCheck, Wrench } from "lucide-react";
+import { BadgeCheck, Clock, HandHeart, ReceiptText, Settings, ShieldCheck, Wrench } from "lucide-react";
 import { RingingPhone } from "@/components/motion/RingingPhone";
 import type { Translations } from "@/lib/types";
 import { wa, PHONE_PRIMARY, RATING } from "@/lib/constants";
@@ -19,7 +19,7 @@ export function Hero({ L }: { L: Translations }) {
   const open = useOpenNow();
   const statusText = open === null ? L.heroEyebrow : open ? C.open : C.closed;
   const statusState = open === null ? "pending" : open ? "open" : "closed";
-  const icons = [Wrench, ReceiptText, Settings, ShieldCheck, Clock];
+  const icons = [Wrench, ReceiptText, Settings, ShieldCheck, Clock, HandHeart];
 
   return (
     <section id="home" className="hero-section">
@@ -75,8 +75,8 @@ export function Hero({ L }: { L: Translations }) {
               })}
             </ul>
 
-            <div className="hero-actions">
-              <a href={`tel:${PHONE_PRIMARY}`} data-call className="hero-call tap" onClick={(e) => { e.preventDefault(); window.trackPhoneConversion?.(e.currentTarget.href); }}>
+            <div className="hero-actions" data-call>
+              <a href={`tel:${PHONE_PRIMARY}`} className="hero-call tap" onClick={(e) => { e.preventDefault(); window.trackPhoneConversion?.(e.currentTarget.href); }}>
                 <RingingPhone size={24} />
                 <span className="hero-call__text">
                   <span className="hero-call__label">{C.callLabel}</span>
